@@ -1,0 +1,20 @@
+{
+    "name": "jolux/commerce_cart_disable",
+    "type": "drupal-module",
+    "description": "Disables add to cart functionality for selected product types in Drupal Commerce",
+    "keywords": ["drupal", "commerce", "cart", "product types", "ecommerce"],
+    "homepage": "https://www.jolux-webdesign.be",
+    "license": "GPL-2.0-or-later",
+    "require": {
+      "php": ">=8.1",
+      "drupal/core": "^10 || ^11",
+      "drupal/commerce": "^2.0"
+    },
+    "authors": [
+      {
+        "name": "Olivier Blomme",
+        "homepage": "https://www.jolux-webdesign.be",
+        "role": "Maintainer"
+      }
+    ]
+  }
