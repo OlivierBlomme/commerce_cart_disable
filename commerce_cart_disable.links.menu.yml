@@ -1,0 +1,6 @@
+commerce_cart_disable.settings:
+  title: 'Cart Disable'
+  route_name: commerce_cart_disable.settings
+  description: 'Configure which product types have add to cart disabled'
+  parent: commerce.admin_commerce
+  weight: 50

@@ -1,0 +1,4 @@
+administer commerce_cart_disable:
+  title: 'Administer Commerce Cart Disable'
+  description: 'Configure which product types have add to cart functionality disabled'
+  restrict access: true

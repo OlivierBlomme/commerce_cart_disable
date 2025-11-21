@@ -1,0 +1,56 @@
+<?php
+
+/**
+ * @file
+ * Main module file for Commerce Cart Disable.
+ *
+ * Provides functionality to disable add to cart forms for selected product
+ * types in Drupal Commerce.
+ */
+
+use Drupal\Core\Form\FormStateInterface;
+
+/**
+ * Implements hook_form_alter().
+ *
+ * Disables the add to cart functionality for product types that are
+ * configured in the module settings.
+ */
+function commerce_cart_disable_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  // Target all commerce order item add to cart form variations.
+  if (strpos($form_id, 'commerce_order_item_') === 0 && strpos($form_id, '_add_to_cart_form') !== FALSE) {
+    // Load the module configuration.
+    $config = \Drupal::config('commerce_cart_disable.settings');
+    $disabled_product_types = $config->get('disabled_product_types') ?: [];
+
+    // Get the form object to access the order item.
+    $form_object = $form_state->getFormObject();
+    if (method_exists($form_object, 'getEntity')) {
+      /** @var \Drupal\commerce_order\Entity\OrderItemInterface $order_item */
+      $order_item = $form_object->getEntity();
+
+      // Get the purchased entity (product variation).
+      $purchased_entity = $order_item->getPurchasedEntity();
+      if ($purchased_entity) {
+        // Get the product from the variation.
+        $product = $purchased_entity->getProduct();
+        if ($product) {
+          $product_type = $product->bundle();
+
+          // Check if this product type is configured to be disabled.
+          if (!empty($disabled_product_types[$product_type])) {
+            // Hide both the quantity field and submit button for a cleaner UX.
+            // This provides a better user experience by removing all cart-related
+            // form elements when add to cart is disabled.
+            if (isset($form['quantity'])) {
+              $form['quantity']['#access'] = FALSE;
+            }
+            if (isset($form['actions']['submit'])) {
+              $form['actions']['submit']['#access'] = FALSE;
+            }
+          }
+        }
+      }
+    }
+  }
+}

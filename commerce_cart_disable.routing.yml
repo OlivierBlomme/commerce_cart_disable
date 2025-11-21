@@ -1,0 +1,9 @@
+commerce_cart_disable.settings:
+  path: '/admin/commerce/config/cart-disable'
+  defaults:
+    _form: '\Drupal\commerce_cart_disable\Form\CartDisableSettingsForm'
+    _title: 'Cart Disable Settings'
+  requirements:
+    _permission: 'administer commerce_cart_disable'
+  options:
+    _admin_route: TRUE
